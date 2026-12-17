@@ -18,7 +18,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   Clock,
   Code2,
   Compass,
@@ -594,9 +593,8 @@ export function GuidedLearningPage() {
                     type="button"
                     disabled={updating || paused}
                     onClick={() => void handleUpdateSession({ currentTeachingSection: secId })}
-                    className={`rounded-2xl p-4 text-left transition-all ${
-                      isCurrent ? 'neu-option-active' : 'tactile-surface'
-                    }`}
+                    className={`rounded-2xl p-4 text-left transition-all ${isCurrent ? 'neu-option-active' : 'tactile-surface'
+                      }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-bold text-[#18212F]">{info.title}</span>
@@ -992,7 +990,7 @@ export function GuidedLearningPage() {
                       onClick={() => {
                         setWhiteboardPromptOverride(
                           activeAssessment.whiteboardDiagramPrompt ??
-                            `Explain ${activeAssessment.weakConcepts.join(', ')} visually`,
+                          `Explain ${activeAssessment.weakConcepts.join(', ')} visually`,
                         );
                         setShowWhiteboard(true);
                       }}

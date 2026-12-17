@@ -10,7 +10,7 @@ import {
 } from '@focusly/shared';
 import { useQuery } from '@tanstack/react-query';
 import { Mic, MicOff, PenTool, Square, Volume2, VolumeX } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { PageSection } from '../../components/layout/PageSection.js';
 import {
@@ -261,7 +261,7 @@ export function AiTutorPage() {
     setIsSpeaking(false);
   }
 
-  function speakText(text: string) {
+  const speakText = useCallback((text: string) => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       setVoiceStatus('Text-to-speech is not supported in this browser.');
       return;
@@ -276,7 +276,7 @@ export function AiTutorPage() {
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
     window.speechSynthesis.speak(utterance);
-  }
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -301,7 +301,7 @@ export function AiTutorPage() {
       lastSpokenRef.current = combined;
       speakText(combined);
     }
-  }, [routerResponse, autoSpeak]);
+  }, [routerResponse, autoSpeak, speakText]);
 
   async function submitQuestionText(questionText: string, forceSpeak = false) {
     setError(null);
