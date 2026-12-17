@@ -1,0 +1,35 @@
+{
+  "name": "focusly",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FOCUSLY — AI-Powered Personalized Learning & Career Development Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@focusly/api",
+    "dev:web": "npm run dev --workspace=@focusly/web",
+    "dev:worker": "npm run dev --workspace=@focusly/worker",
+    "build": "npm run build --workspace=@focusly/shared && npm run build --workspaces --if-present",
+    "typecheck": "npm run build --workspace=@focusly/shared && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspace=@focusly/shared && npm run test --workspace=@focusly/api && npm run test --workspace=@focusly/worker && npm run test --workspace=@focusly/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "eslint": "^9.21.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.25.0",
+    "vitest": "^3.0.7"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

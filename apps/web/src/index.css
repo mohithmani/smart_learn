@@ -1,0 +1,188 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family:
+      'Plus Jakarta Sans',
+      'Inter',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .neu-window {
+    background: linear-gradient(145deg, #eef0f4 0%, #e4e7ec 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow-window);
+  }
+
+  .tactile-surface,
+  .neumo-surface {
+    background: linear-gradient(145deg, #ffffff 0%, #f7f8fb 100%);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: var(--shadow-card);
+  }
+
+  .neu-dock {
+    background: linear-gradient(180deg, #252932 0%, #17191f 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: var(--shadow-dock);
+  }
+
+  .neu-dock-btn {
+    color: #94a3b8;
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease,
+      color 160ms ease;
+  }
+
+  .neu-dock-btn:hover {
+    color: #ffffff;
+    background: linear-gradient(145deg, #323743, #20242c);
+    box-shadow:
+      -2px -2px 5px rgba(255, 255, 255, 0.08),
+      3px 3px 7px rgba(0, 0, 0, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .neu-dock-btn:active {
+    box-shadow:
+      inset 3px 3px 6px rgba(0, 0, 0, 0.65),
+      inset -2px -2px 5px rgba(255, 255, 255, 0.08);
+    transform: translateY(0);
+  }
+
+  .neu-dock-btn-active {
+    background: linear-gradient(145deg, #ffffff 0%, #e8edf5 100%);
+    color: #1d4ed8;
+    box-shadow: var(--shadow-dock-icon-active);
+  }
+
+  /* Interactive 3D Neumorphic Option Boxes (Bright White Raised + Inset Press) */
+  .neu-option {
+    color: #3f4b5e;
+    border: 1px solid transparent;
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease,
+      color 160ms ease;
+  }
+
+  .neu-option:hover {
+    background: linear-gradient(145deg, #ffffff 0%, #f1f4f9 100%);
+    color: #18212f;
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-option-hover);
+    transform: translateY(-1px);
+  }
+
+  .neu-option:active {
+    background: linear-gradient(145deg, #e5e8ee 0%, #f2f4f8 100%);
+    box-shadow: var(--shadow-pressed);
+    transform: translateY(0);
+  }
+
+  .neu-option-active {
+    background: linear-gradient(145deg, #ffffff 0%, #f0f4fb 100%);
+    color: #1d4ed8;
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-option-active);
+  }
+
+  .neu-option-active:hover {
+    background: linear-gradient(145deg, #ffffff 0%, #f5f8fd 100%);
+    box-shadow:
+      -6px -6px 14px rgba(255, 255, 255, 1),
+      7px 9px 20px rgba(140, 152, 172, 0.38),
+      inset 1px 1px 0 rgba(255, 255, 255, 1);
+    transform: translateY(-1px);
+  }
+
+  .neu-option-active:active {
+    box-shadow: var(--shadow-pressed);
+    transform: translateY(0);
+  }
+
+  /* 3D Colored & White-Pearl Button Helpers */
+  .tactile-pill-mint,
+  .neumo-obsidian {
+    background: linear-gradient(145deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    border: 1px solid #1d4ed8;
+    box-shadow: var(--shadow-btn-blue);
+  }
+
+  .tactile-pill-espresso {
+    background: linear-gradient(145deg, #2b303a 0%, #191c22 100%);
+    color: #ffffff;
+    border: 1px solid #14171c;
+    box-shadow: var(--shadow-btn-obsidian);
+  }
+
+  .tactile-pill-neutral,
+  .neumo-pill {
+    background: linear-gradient(145deg, #ffffff 0%, #eef1f6 100%);
+    color: var(--text-primary);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: var(--shadow-btn-white);
+  }
+
+  .tactile-input,
+  .neumo-well {
+    background: linear-gradient(145deg, #f3f5f8 0%, #ffffff 100%);
+    border: 1px solid #d7dde6;
+    box-shadow: var(--shadow-well);
+  }
+
+  /* 5-Color Soft 3D Pastel Accents (Mint, Peach, Sky, Lavender, Amber) */
+  .neu-tint-mint {
+    background: linear-gradient(145deg, #dcf3e7 0%, #cbead9 100%);
+    color: #135e3d;
+    border: 1px solid #b3dec7;
+  }
+
+  .neu-tint-peach {
+    background: linear-gradient(145deg, #fee6cd 0%, #fad6b2 100%);
+    color: #9a4312;
+    border: 1px solid #f3c496;
+  }
+
+  .neu-tint-sky {
+    background: linear-gradient(145deg, #d6eefe 0%, #c0e3fc 100%);
+    color: #0c548a;
+    border: 1px solid #a5d5fa;
+  }
+
+  .neu-tint-lavender {
+    background: linear-gradient(145deg, #efe6ff 0%, #dfcefe 100%);
+    color: #5b21b6;
+    border: 1px solid #ccb4fc;
+  }
+
+  .neu-tint-amber {
+    background: linear-gradient(145deg, #fef0b8 0%, #fce38a 100%);
+    color: #854d0e;
+    border: 1px solid #f5d366;
+  }
+}

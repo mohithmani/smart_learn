@@ -1,0 +1,41 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: focusly-mongodb
+    ports:
+      - '27017:27017'
+    volumes:
+      - focusly_mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: focusly-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - focusly_redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: focusly-ollama
+    profiles:
+      - ai
+    ports:
+      - '11434:11434'
+    volumes:
+      - focusly_ollama_data:/root/.ollama
+
+volumes:
+  focusly_mongo_data:
+  focusly_redis_data:
+  focusly_ollama_data:
