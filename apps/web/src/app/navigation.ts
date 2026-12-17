@@ -10,20 +10,20 @@ export interface NavItem {
 
 /**
  * Role-aware navigation items.
- * Main learner areas: Dashboard, Explore, My Learning, Roadmap, AI Tutor,
+ * Main learner areas: Overview, Explore, My Learning, Roadmap, AI Tutor,
  * Live Classes, Opportunities, Games, Profile.
  */
 export const NAVIGATION_ITEMS: NavItem[] = [
   {
-    id: 'dashboard',
-    label: 'Dashboard',
-    to: '/dashboard',
+    id: 'overview',
+    label: 'Overview',
+    to: '/overview',
     roles: ['learner', 'instructor', 'mentor', 'moderator', 'admin'],
     section: 'core',
   },
   {
     id: 'explore',
-    label: 'Explore',
+    label: 'Explore Course',
     to: '/explore',
     roles: ['learner', 'instructor', 'mentor', 'admin'],
     section: 'core',

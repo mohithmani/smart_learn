@@ -54,8 +54,8 @@ describe('Step 04 UX Design System & Role-Aware Navigation', () => {
     );
 
     const expectedLearnerLinks = [
-      'Dashboard',
-      'Explore',
+      'Overview',
+      'Explore Course',
       'My Learning',
       'Course Journey',
       'Daily Goals & Routines',

@@ -22,7 +22,7 @@ import { GuidedLearningPage } from '../features/learning/GuidedLearningPage.js';
 import { LessonWorkspacePage } from '../features/lessons/LessonWorkspacePage.js';
 import { LiveClassesPage } from '../features/meetings/LiveClassesPage.js';
 import { MultimodalPage } from '../features/multimodal/MultimodalPage.js';
-import { DashboardPage } from '../features/dashboard/DashboardPage.js';
+import { OverviewPage } from '../features/dashboard/DashboardPage.js';
 import { ProfileOnboardingPage } from '../features/onboarding/ProfileOnboardingPage.js';
 import { OpportunitiesPage } from '../features/opportunities/OpportunitiesPage.js';
 import { CodingPracticePage } from '../features/opportunities/CodingPracticePage.js';
@@ -36,13 +36,14 @@ export function AppRouter() {
   return (
     <AppShell>
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={<Navigate to="/overview" replace />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/overview" element={<OverviewPage />} />
+        <Route path="/dashboard" element={<Navigate to="/overview" replace />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/cs-specializations" element={<CsSpecializationsPage />} />
         <Route path="/assessment" element={<DiagnosticAssessmentPage />} />
@@ -115,7 +116,7 @@ export function AppRouter() {
         <Route path="/guided-learning/:courseId" element={<GuidedLearningPage />} />
         <Route path="/admin/beta-evaluation" element={<BetaEvaluationPage />} />
         <Route path="/admin/ai-router" element={<AiRouterDashboardPage />} />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        <Route path="*" element={<Navigate to="/overview" replace />} />
       </Routes>
     </AppShell>
   );

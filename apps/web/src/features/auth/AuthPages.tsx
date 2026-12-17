@@ -46,7 +46,7 @@ export function LoginPage() {
         body: JSON.stringify(parsed.data),
       });
       setSession(data.user, data.accessToken);
-      navigate('/dashboard');
+      navigate('/overview');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to sign in');
     } finally {

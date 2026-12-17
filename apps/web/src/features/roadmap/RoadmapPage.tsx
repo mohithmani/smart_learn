@@ -35,7 +35,7 @@ export function RoadmapPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  const isDefaultSixHourAccount = user?.email?.toLowerCase() === 'mohith.m2025cse@sec.ac.in';
+  const isDefaultSixHourAccount = user?.email?.toLowerCase() === 'demo@gmail.com';
   const [activeTab, setActiveTab] = useState<'course_plan' | 'coding_challenges'>('course_plan');
   const [selectedCourseIds, setSelectedCourseIds] = useState<string[]>([]);
   const [dailyHours, setDailyHours] = useState(isDefaultSixHourAccount ? '6' : '3');
@@ -130,7 +130,7 @@ export function RoadmapPage() {
     }
   }
 
-  // Default-select the first enrolled course and default 6 hrs for mohith.m2025cse@sec.ac.in
+  // Default-select the first enrolled course and default 6 hrs for demo@gmail.com
   useEffect(() => {
     if (selectedCourseIds.length === 0 && enrolledOptions.length > 0) {
       setSelectedCourseIds([enrolledOptions[0]!.id]);

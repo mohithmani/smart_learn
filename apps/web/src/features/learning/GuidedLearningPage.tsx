@@ -593,13 +593,18 @@ export function GuidedLearningPage() {
                     type="button"
                     disabled={updating || paused}
                     onClick={() => void handleUpdateSession({ currentTeachingSection: secId })}
-                    className={`rounded-2xl p-4 text-left transition-all ${isCurrent ? 'neu-option-active' : 'tactile-surface'
-                      }`}
+                    className={`rounded-2xl p-4 text-left transition-all ${
+                      isCurrent
+                        ? 'neu-option-active ring-2 ring-blue-500 bg-gradient-to-br from-blue-50/95 via-indigo-50/85 to-cyan-50/90 shadow-[0_0_22px_rgba(59,130,246,0.32)]'
+                        : 'tactile-surface'
+                    }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-[#18212F]">{info.title}</span>
+                      <span className={`text-sm font-bold ${isCurrent ? 'text-blue-700' : 'text-[#18212F]'}`}>
+                        {info.title}
+                      </span>
                       <Badge tone={isDone ? 'success' : isCurrent ? 'brand' : 'neutral'}>
-                        {isDone ? 'Completed' : isCurrent ? 'Active' : 'Pending'}
+                        {isDone ? 'Completed' : isCurrent ? 'Current Section' : 'Pending'}
                       </Badge>
                     </div>
                     <p className="mt-1.5 text-xs text-[#475569]">{info.summary}</p>

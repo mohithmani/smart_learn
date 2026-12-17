@@ -164,6 +164,9 @@ export interface AppDependencies {
 /** Creates and configures the Express application for FOCUSLY. */
 export function createApp(env: ApiEnv, deps: AppDependencies = {}) {
   const app = express();
+  if (env.NODE_ENV === 'production' || env.NODE_ENV === 'staging') {
+    app.set('trust proxy', 1);
+  }
 
   const allowedOrigins = parseAllowedOrigins(env.WEB_ORIGIN);
 

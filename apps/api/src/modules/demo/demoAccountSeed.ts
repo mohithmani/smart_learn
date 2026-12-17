@@ -13,10 +13,7 @@ import type { RemedialRepository } from '../remedial/remedial.repository.js';
 import type { RoadmapRepository } from '../roadmaps/roadmap.repository.js';
 import type { RoutineAndAchievementsRepository } from '../roadmaps/routineAndAchievements.repository.js';
 
-export const DEMO_TARGET_EMAILS = [
-  'mohith.m2025cse@sece.ac.in',
-  'mohith.m2025cse@sec.ac.in',
-] as const;
+export const DEMO_TARGET_EMAILS = ['demo@gmail.com'] as const;
 
 export const DEMO_TARGET_EMAIL = DEMO_TARGET_EMAILS[0];
 

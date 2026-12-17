@@ -25,7 +25,7 @@ function setRefreshCookie(res: Response, token: string, env: ApiEnv): void {
   res.cookie(REFRESH_COOKIE_NAME, token, {
     httpOnly: true,
     secure: isSecure,
-    sameSite: 'lax',
+    sameSite: isSecure ? 'none' : 'lax',
     path: `${API_PREFIX}/auth`,
     maxAge: env.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000,
   });
@@ -36,7 +36,7 @@ function clearRefreshCookie(res: Response, env: ApiEnv): void {
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
     secure: isSecure,
-    sameSite: 'lax',
+    sameSite: isSecure ? 'none' : 'lax',
     path: `${API_PREFIX}/auth`,
   });
 }
