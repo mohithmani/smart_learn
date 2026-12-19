@@ -22,11 +22,24 @@ import {
 import { ApiError, apiRequest } from '../../lib/apiClient.js';
 import { useAuthStore } from '../../lib/authStore.js';
 
-export function LoginPage() {
+export const DEMO_LOGIN_EMAIL = 'demo@gmail.com';
+export const DEMO_LOGIN_PASSWORD = 'demo@123';
+
+export interface SignInFormProps {
+  onSuccess?: () => void;
+  onNavigateAway?: () => void;
+  showPrototypeHint?: boolean;
+}
+
+export function SignInForm({
+  onSuccess,
+  onNavigateAway,
+  showPrototypeHint = true,
+}: SignInFormProps) {
   const navigate = useNavigate();
   const setSession = useAuthStore((s) => s.setSession);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(DEMO_LOGIN_EMAIL);
+  const [password, setPassword] = useState(DEMO_LOGIN_PASSWORD);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -46,6 +59,7 @@ export function LoginPage() {
         body: JSON.stringify(parsed.data),
       });
       setSession(data.user, data.accessToken);
+      onSuccess?.();
       navigate('/overview');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to sign in');
@@ -55,6 +69,57 @@ export function LoginPage() {
   }
 
   return (
+    <>
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        {showPrototypeHint && (
+          <Alert tone="info">
+            Demo prototype credentials are pre-filled (<strong>{DEMO_LOGIN_EMAIL}</strong>). Click{' '}
+            <strong>Sign in</strong> to explore the full experience.
+          </Alert>
+        )}
+        {error && <Alert tone="error">{error}</Alert>}
+        <Input
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <Input
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+        <Button type="submit" className="w-full" disabled={submitting}>
+          {submitting ? 'Signing in...' : 'Sign in'}
+        </Button>
+      </form>
+      <div className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-slate-600">
+        <Link
+          to="/register"
+          onClick={onNavigateAway}
+          className="font-semibold text-[#15694B] hover:underline"
+        >
+          Create an account
+        </Link>
+        <Link
+          to="/forgot-password"
+          onClick={onNavigateAway}
+          className="font-semibold text-[#15694B] hover:underline"
+        >
+          Forgot password?
+        </Link>
+      </div>
+    </>
+  );
+}
+
+export function LoginPage() {
+  return (
     <div className="mx-auto max-w-md py-6">
       <Card>
         <CardHeader>
@@ -62,36 +127,7 @@ export function LoginPage() {
           <CardDescription>Continue your personalized learning roadmap</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            {error && <Alert tone="error">{error}</Alert>}
-            <Input
-              label="Email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <Input
-              label="Password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            <Button type="submit" className="w-full" disabled={submitting}>
-              {submitting ? 'Signing in...' : 'Sign in'}
-            </Button>
-          </form>
-          <div className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-slate-600">
-            <Link to="/register" className="font-semibold text-[#15694B] hover:underline">
-              Create an account
-            </Link>
-            <Link to="/forgot-password" className="font-semibold text-[#15694B] hover:underline">
-              Forgot password?
-            </Link>
-          </div>
+          <SignInForm />
         </CardContent>
       </Card>
     </div>

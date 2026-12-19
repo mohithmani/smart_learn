@@ -1,3 +1,4 @@
+import dns from 'node:dns';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,10 @@ dotenv.config();
 
 async function bootstrap(): Promise<void> {
   const env = loadApiEnv();
+  if (env.MONGODB_URI.startsWith('mongodb+srv://')) {
+    dns.setServers(['8.8.8.8', '1.1.1.1']);
+  }
+
   const app = createApp(env);
   const httpServer = http.createServer(app);
 
@@ -24,8 +29,13 @@ async function bootstrap(): Promise<void> {
   });
 
   if (env.NODE_ENV !== 'test') {
+    const sevenMinutesMs = 7 * 60 * 1000;
+    mongoose.set('bufferTimeoutMS', sevenMinutesMs);
     try {
-      await mongoose.connect(env.MONGODB_URI);
+      await mongoose.connect(env.MONGODB_URI, {
+        serverSelectionTimeoutMS: sevenMinutesMs,
+        connectTimeoutMS: sevenMinutesMs,
+      });
       console.log('[focusly-api] Connected to MongoDB');
     } catch (err) {
       console.warn('[focusly-api] MongoDB connection deferred/unavailable:', err);

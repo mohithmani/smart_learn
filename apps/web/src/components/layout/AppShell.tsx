@@ -20,6 +20,7 @@ import {
 import { useEffect, useState, type PropsWithChildren } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { getNavigationForRole, type NavItem } from '../../app/navigation.js';
+import { SignInModal } from '../../features/auth/SignInModal.js';
 import { apiRequest } from '../../lib/apiClient.js';
 import { useAuthStore } from '../../lib/authStore.js';
 import { usePreferencesStore } from '../../lib/preferencesStore.js';
@@ -95,6 +96,7 @@ const NAV_TINT_BY_ID: Record<string, string> = {
 export function AppShell({ children }: PropsWithChildren) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [signInModalDismissed, setSignInModalDismissed] = useState(false);
   const location = useLocation();
   const { user, clearSession } = useAuthStore();
   const {
@@ -108,6 +110,14 @@ export function AppShell({ children }: PropsWithChildren) {
 
   const activeRole = user?.roles[0] ?? previewRole;
   const navItems = getNavigationForRole(activeRole);
+  const isAuthRoute = [
+    '/login',
+    '/register',
+    '/verify-email',
+    '/forgot-password',
+    '/reset-password',
+  ].includes(location.pathname);
+  const showSignInModal = !user && !signInModalDismissed && !isAuthRoute;
 
   async function handleLogout() {
     try {
@@ -488,6 +498,8 @@ export function AppShell({ children }: PropsWithChildren) {
           </div>
         </div>
       </div>
+
+      <SignInModal open={showSignInModal} onClose={() => setSignInModalDismissed(true)} />
     </div>
   );
 }

@@ -920,4 +920,21 @@ describe('Step 04 UX Design System & Role-Aware Navigation', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go to Daily Routine' })).toBeInTheDocument();
   });
+
+  it('opens the sign-in modal automatically with pre-filled demo credentials when signed out', () => {
+    render(
+      <AppProviders>
+        <App />
+      </AppProviders>,
+    );
+
+    const dialog = screen.getByRole('dialog', { name: 'Sign in to FOCUSLY' });
+    expect(dialog).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveValue('demo@gmail.com');
+    expect(screen.getByLabelText('Password')).toHaveValue('demo@123');
+    expect(screen.queryByRole('button', { name: 'Continue as guest' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close sign in dialog' }));
+    expect(screen.queryByRole('dialog', { name: 'Sign in to FOCUSLY' })).not.toBeInTheDocument();
+  });
 });
