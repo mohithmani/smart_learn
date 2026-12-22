@@ -24,7 +24,7 @@ import { SignInModal } from '../../features/auth/SignInModal.js';
 import { apiRequest } from '../../lib/apiClient.js';
 import { useAuthStore } from '../../lib/authStore.js';
 import { usePreferencesStore } from '../../lib/preferencesStore.js';
-import { Badge, Button, SkipLink } from '../ui/index.js';
+import { Badge, Button, PencilSproutDoodle, SkipLink } from '../ui/index.js';
 
 function NavIcon({
   id,
@@ -232,15 +232,15 @@ export function AppShell({ children }: PropsWithChildren) {
 
   return (
     <div
-      className="flex min-h-screen gap-3 bg-[#DDE0E6] p-2.5 text-[#18212F] sm:gap-4 sm:p-4 lg:p-5"
+      className="flex min-h-screen gap-2 p-0 text-[#344363] md:h-screen md:overflow-hidden md:pl-2"
       data-low-bandwidth={lowBandwidthMode ? 'true' : 'false'}
     >
       <SkipLink targetId="main-content" />
 
-      {/* Separate Left Floating Dark Navigation Dock */}
+      {/* Separate Left Floating Dark Navigation Dock (Static, Top-Aligned) */}
       <aside
         aria-label="Quick icon navigation"
-        className="hidden shrink-0 flex-col items-center justify-between py-1 md:flex"
+        className="hidden shrink-0 flex-col items-center justify-start pt-2 md:flex md:h-full"
       >
         <div className="neu-dock flex flex-col items-center gap-2 rounded-[24px] px-2 py-3">
           <button
@@ -273,38 +273,40 @@ export function AppShell({ children }: PropsWithChildren) {
         </div>
       </aside>
 
-      {/* Main Floating 3D Neumorphic Window */}
-      <div className="neu-window flex min-w-0 flex-1 flex-col overflow-hidden rounded-[28px]">
-        <div className="flex flex-1">
-          {/* Layered Inner Sidebar */}
+      {/* Main Sketchbook Paper Window */}
+      <div className="neu-window flex min-w-0 flex-1 flex-col overflow-hidden rounded-none border-y-0 border-r-0 md:h-full md:rounded-l-[20px]">
+        <div className="flex min-h-0 flex-1">
+          {/* Layered Inner Sidebar (Independent Scroll) */}
           <aside
             id="desktop-sidebar"
             aria-hidden={!sidebarOpen}
-            className={`hidden shrink-0 border-black/[0.08] transition-all duration-200 ease-in-out md:flex md:flex-col ${
+            className={`hidden shrink-0 border-[#133478]/20 transition-all duration-200 ease-in-out md:flex md:h-full md:flex-col ${
               sidebarOpen
-                ? 'w-72 border-r px-4 py-4 opacity-100'
+                ? 'w-72 overflow-y-auto border-r-2 border-dashed px-4 py-4 opacity-100'
                 : 'w-0 overflow-hidden border-r-0 px-0 py-4 opacity-0'
             }`}
           >
             {sidebarOpen && (
-              <div className="sticky top-4 flex flex-col gap-5">
-                {/* Clean Brand Header */}
+              <div className="flex flex-col gap-5">
+                {/* Colored-Pencil Brand Header */}
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-xs font-extrabold tracking-widest text-[#1D4ED8]">
-                    FOCUSLY
+                  <span className="font-sketch inline-flex items-center gap-1 text-lg font-bold tracking-wider">
+                    <span className="pencil-fill-blue">FOCUS</span>
+                    <span className="pencil-fill-green">LY</span>
+                    <PencilSproutDoodle className="h-5 w-5" />
                   </span>
                 </div>
 
                 {/* User Identity Block */}
-                <div className="flex items-center gap-3 px-1">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFFFFF] to-[#E2E8F0] text-xs font-extrabold text-[#1D4ED8] shadow-[-3px_-3px_7px_rgba(255,255,255,0.95),3px_4px_9px_rgba(148,163,184,0.35),inset_1px_1px_0_rgba(255,255,255,1)]">
+                <div className="flex items-center gap-3 rounded-2xl border-2 border-[#1D3F8B]/20 bg-white px-3 py-2.5 shadow-[2px_3px_0px_rgba(29,63,139,0.08)]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#1D3F8B] bg-[#E8F5DF] text-xs font-bold text-[#1D3F8B]">
                     {initials || 'FL'}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-[#1F2024]">
+                    <p className="truncate text-sm font-semibold text-[#1D3F8B]">
                       {user?.displayName ?? 'Focusly Learner'}
                     </p>
-                    <p className="truncate text-xs text-[#63656B]">
+                    <p className="truncate text-xs text-[#4E5F80]">
                       {user?.email ?? 'Sign in to sync progress'}
                     </p>
                   </div>
@@ -315,105 +317,38 @@ export function AppShell({ children }: PropsWithChildren) {
             )}
           </aside>
 
-          {/* Right Layered Content Area */}
-          <div className="flex min-w-0 flex-1 flex-col">
-            <header className="border-b border-black/[0.07] px-4 py-3 sm:px-6">
+          {/* Right Layered Content Area (Independent Main Workspace Scroll) */}
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+            <header className="shrink-0 border-b-2 border-dashed border-[#133478]/20 bg-white/80 px-4 py-3 backdrop-blur-sm sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
-                    className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 via-fuchsia-500 to-amber-500 text-white shadow-[0_6px_16px_rgba(217,70,239,0.42),0_2px_6px_rgba(56,189,248,0.35),inset_0_1.5px_2px_rgba(255,255,255,0.65),inset_0_-2px_4px_rgba(0,0,0,0.22)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400"
+                    className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#133478] bg-[#4F9B27] text-white shadow-[2px_2px_0px_#133478] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F9B27]"
                     aria-expanded={mobileMenuOpen}
                     aria-controls="mobile-navigation"
                     aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                     onClick={() => setMobileMenuOpen((prev) => !prev)}
                   >
                     {mobileMenuOpen ? (
-                      <ArrowRight className="h-4 w-4 drop-shadow-[0_0_8px_rgba(255,255,255,0.95)]" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     ) : (
-                      <ArrowLeft className="h-4 w-4 drop-shadow-[0_0_8px_rgba(255,255,255,0.95)]" aria-hidden="true" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 via-fuchsia-500 to-amber-500 text-white shadow-[0_6px_18px_rgba(217,70,239,0.45),0_2px_6px_rgba(56,189,248,0.38),inset_0_1.5px_2px_rgba(255,255,255,0.65),inset_0_-2px_4px_rgba(0,0,0,0.22)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400"
-                    aria-expanded={sidebarOpen}
-                    aria-controls="desktop-sidebar"
-                    aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
-                    onClick={() => setSidebarOpen((prev) => !prev)}
-                  >
-                    {sidebarOpen ? (
-                      <ArrowRight className="h-4 w-4 drop-shadow-[0_0_8px_rgba(255,255,255,0.95)]" aria-hidden="true" />
-                    ) : (
-                      <ArrowLeft className="h-4 w-4 drop-shadow-[0_0_8px_rgba(255,255,255,0.95)]" aria-hidden="true" />
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     )}
                   </button>
                   <NavLink
                     to="/overview"
                     className="group flex items-center gap-2 rounded-xl px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#27282C]"
                   >
-                    <svg
-                      viewBox="0 0 120 120"
-                      className="h-11 w-11 shrink-0 drop-shadow-[0_4px_10px_rgba(37,99,235,0.28)] transition-transform duration-200 group-hover:scale-105"
+                    <img
+                      src="/focusly-logo.jpg"
+                      alt=""
                       aria-hidden="true"
-                    >
-                      <defs>
-                        <linearGradient id="focusly-f-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#1d4ed8" />
-                          <stop offset="55%" stopColor="#2563eb" />
-                          <stop offset="100%" stopColor="#06b6d4" />
-                        </linearGradient>
-                        <linearGradient id="focusly-cap-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#0f172a" />
-                          <stop offset="100%" stopColor="#1e40af" />
-                        </linearGradient>
-                        <linearGradient id="focusly-orbit-grad" x1="0%" y1="50%" x2="100%" y2="50%">
-                          <stop offset="0%" stopColor="#6366f1" />
-                          <stop offset="100%" stopColor="#9333ea" />
-                        </linearGradient>
-                      </defs>
-                      {/* Graduation cap */}
-                      <polygon points="56,8 88,18 54,28 24,18" fill="url(#focusly-cap-grad)" />
-                      <path d="M37 22v11c0 4 34 4 34 0V22" fill="#1e3a8a" />
-                      {/* Gold tassel */}
-                      <path d="M32 20v20" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
-                      <polygon points="29,40 35,40 37,50 27,50" fill="#fbbf24" />
-                      {/* Main F shape */}
-                      <path
-                        d="M35 88 L46 36 C48 29 54 26 62 26 H89 C94 26 97 31 94 37 C91 42 84 44 76 44 H62 L59 56 H78 C83 56 86 60 83 66 C80 71 74 72 67 72 H55 L49 88 Z"
-                        fill="url(#focusly-f-grad)"
-                      />
-                      {/* White learner silhouette inside F */}
-                      <circle cx="57" cy="46" r="6" fill="#ffffff" />
-                      <path
-                        d="M36 72 C44 60 53 56 62 56 L82 40 C70 54 60 63 54 71 L51 86 L44 86 L47 71 C43 70 39 71 36 72 Z"
-                        fill="#ffffff"
-                      />
-                      {/* Purple orbit swoosh */}
-                      <path
-                        d="M24 72 C12 85 26 97 56 86 M72 78 C96 66 108 50 96 44"
-                        fill="none"
-                        stroke="url(#focusly-orbit-grad)"
-                        strokeWidth="4.5"
-                        strokeLinecap="round"
-                      />
-                      {/* Gold star */}
-                      <path
-                        d="M95 16 L97.5 22.5 L104 25 L97.5 27.5 L95 34 L92.5 27.5 L86 25 L92.5 22.5 Z"
-                        fill="#fbbf24"
-                      />
-                      {/* Open book */}
-                      <path
-                        d="M25 99 C40 94 50 97 58 104 C66 97 76 94 91 99 L94 108 C77 102 66 104 58 111 C50 104 39 102 22 108 Z"
-                        fill="#0f172a"
-                      />
-                      <path
-                        d="M28 94 C41 89 50 92 58 98 C66 92 75 89 88 94 L89 98 C76 94 66 96 58 102 C50 96 40 94 27 98 Z"
-                        fill="#0ea5e9"
-                      />
-                    </svg>
-                    <span className="text-lg font-black tracking-tight text-[#1F2024]">
-                      FOCUSLY
+                      className="-my-2 h-14 w-14 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-16 sm:w-16"
+                    />
+                    <span className="font-sketch text-2xl font-bold tracking-wide">
+                      <span className="pencil-fill-blue">FOCUS</span>
+                      <span className="pencil-fill-green">LY</span>
                     </span>
                   </NavLink>
                 </div>
@@ -491,7 +426,7 @@ export function AppShell({ children }: PropsWithChildren) {
             <main
               id="main-content"
               tabIndex={-1}
-              className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 focus:outline-none"
+              className="min-h-0 min-w-0 flex-1 px-4 py-6 sm:px-6 md:overflow-y-auto lg:px-8 focus:outline-none"
             >
               {children}
             </main>

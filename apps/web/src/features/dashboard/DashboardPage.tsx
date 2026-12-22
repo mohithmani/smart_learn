@@ -25,7 +25,21 @@ import {
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageSection } from '../../components/layout/PageSection.js';
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '../../components/ui/index.js';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  PencilLaptopDoodle,
+  PencilLightbulbDoodle,
+  PencilNotebookDoodle,
+  PencilPaperPlaneDoodle,
+  PencilRocketDoodle,
+  PencilSproutDoodle,
+  PencilTargetDoodle,
+} from '../../components/ui/index.js';
 import { usePreferencesStore } from '../../lib/preferencesStore.js';
 import { OverviewPipeline3D, type PipelineNodeMeta } from './OverviewPipeline3D.js';
 
@@ -186,40 +200,36 @@ const PLATFORM_GROUPS = [
     category: 'Coding & Dev Platforms',
     icon: Code2,
     tint: 'neu-tint-sky',
-    glowClass:
-      'ring-1 ring-cyan-400/50 bg-gradient-to-br from-sky-50 via-indigo-50 to-fuchsia-50 shadow-[0_0_24px_rgba(56,189,248,0.28)]',
+    glowClass: 'bg-gradient-to-br from-sky-50 via-indigo-50 to-fuchsia-50 border-[2.5px] border-[#0E3B94]',
     pillClass:
-      'bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white shadow-[0_0_12px_rgba(59,130,246,0.4)]',
+      'pencil-grain bg-sky-600 text-white border-2 border-[#082359] shadow-[2px_2px_0px_rgba(14,59,148,0.32)]',
     items: ['Focusly Code Runner', 'LeetCode', 'HackerRank', 'CodeChef', 'GitHub'],
   },
   {
     category: 'Hackathons & Competitions',
     icon: Trophy,
     tint: 'neu-tint-amber',
-    glowClass:
-      'ring-1 ring-amber-400/60 bg-gradient-to-br from-amber-50 via-rose-50 to-purple-50 shadow-[0_0_24px_rgba(251,191,36,0.3)]',
+    glowClass: 'bg-gradient-to-br from-amber-50 via-rose-50 to-purple-50 border-[2.5px] border-[#9A3412]',
     pillClass:
-      'bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 text-white shadow-[0_0_12px_rgba(236,72,153,0.4)]',
+      'pencil-grain bg-amber-600 text-white border-2 border-[#7C2D12] shadow-[2px_2px_0px_rgba(154,52,18,0.32)]',
     items: ['Unstop', 'Devpost', 'DoraHacks'],
   },
   {
     category: 'Internships & Career',
     icon: Award,
     tint: 'neu-tint-mint',
-    glowClass:
-      'ring-1 ring-emerald-400/60 bg-gradient-to-br from-emerald-50 via-cyan-50 to-sky-50 shadow-[0_0_24px_rgba(16,185,129,0.3)]',
+    glowClass: 'bg-gradient-to-br from-emerald-50 via-cyan-50 to-sky-50 border-[2.5px] border-[#065F46]',
     pillClass:
-      'bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-[0_0_12px_rgba(20,184,166,0.42)]',
+      'pencil-grain bg-emerald-600 text-white border-2 border-[#064E3B] shadow-[2px_2px_0px_rgba(6,95,70,0.32)]',
     items: ['Internshala', 'Unstop Internships', 'Resume Profile'],
   },
   {
     category: 'AI & Live Media Stack',
     icon: Cpu,
     tint: 'neu-tint-lavender',
-    glowClass:
-      'ring-1 ring-violet-400/60 bg-gradient-to-br from-violet-50 via-fuchsia-50 to-sky-50 shadow-[0_0_24px_rgba(168,85,247,0.3)]',
+    glowClass: 'bg-gradient-to-br from-violet-50 via-fuchsia-50 to-sky-50 border-[2.5px] border-[#5B21B6]',
     pillClass:
-      'bg-gradient-to-r from-violet-500 via-fuchsia-500 to-sky-500 text-white shadow-[0_0_12px_rgba(168,85,247,0.42)]',
+      'pencil-grain bg-violet-600 text-white border-2 border-[#4C1D95] shadow-[2px_2px_0px_rgba(91,33,182,0.32)]',
     items: ['Ollama (Gemma 3 4B)', 'Gemini AI', 'LiveKit WebRTC', 'YouTube IFrame API'],
   },
 ];
@@ -269,6 +279,77 @@ export function OverviewPage() {
       description="Visual architecture of Focusly's end-to-end personalized learning, coding, and career pipeline."
       stageTag="3D Workflow Map"
     >
+      {/* Colored-Pencil Sketchbook Hero Banner */}
+      <Card className="relative overflow-hidden bg-white sketch-hatch-green">
+        <CardContent className="relative py-6 sm:px-8">
+          <div className="flex flex-col items-center text-center">
+            <div className="flex w-full items-center justify-between gap-2">
+              <PencilRocketDoodle className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
+              <div className="flex flex-col items-center">
+                <span className="font-sketch inline-flex items-center gap-2 text-3xl font-bold tracking-wider sm:text-4xl">
+                  <span className="pencil-fill-blue">IDEA</span>
+                  <span className="pencil-fill-green">SPROUT</span>
+                  <PencilSproutDoodle className="h-8 w-8" />
+                </span>
+                <div className="sketch-brush-navy mt-2 px-5 py-1.5">
+                  <span className="font-brush text-sm font-bold tracking-wide text-white sm:text-base">
+                    Learn Today, Grow Tomorrow!
+                  </span>
+                </div>
+              </div>
+              <PencilPaperPlaneDoodle className="h-11 w-11 shrink-0 sm:h-12 sm:w-12" />
+            </div>
+
+            <h2 className="font-sketch mt-5 text-xl font-bold text-[#1D3F8B] sm:text-2xl">
+              Got a career goal? Let&apos;s help it take flight!
+            </h2>
+            <p className="mt-1.5 max-w-2xl text-sm text-[#4E5F80]">
+              Build your personalized roadmap, practice with AI tutoring and coding challenges,
+              and track real mastery every step of the way.
+            </p>
+
+            <div className="mt-5 grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+              <Link
+                to="/explore"
+                className="group flex flex-col items-center gap-1.5 rounded-2xl border-2 border-[#133478] bg-[#FAF3DC] p-3 text-center shadow-[3px_3px_0px_rgba(19,52,120,0.14)] transition-transform hover:-translate-y-0.5"
+              >
+                <PencilLightbulbDoodle className="h-9 w-9" />
+                <span className="text-xs font-bold text-[#133478] group-hover:text-[#4F9B27]">
+                  Explore Ideas
+                </span>
+              </Link>
+              <Link
+                to="/roadmap"
+                className="group flex flex-col items-center gap-1.5 rounded-2xl border-2 border-[#133478] bg-[#FAF3DC] p-3 text-center shadow-[3px_3px_0px_rgba(19,52,120,0.14)] transition-transform hover:-translate-y-0.5"
+              >
+                <PencilNotebookDoodle className="h-9 w-9" />
+                <span className="text-xs font-bold text-[#133478] group-hover:text-[#4F9B27]">
+                  Daily Plan
+                </span>
+              </Link>
+              <Link
+                to="/coding-practice"
+                className="group flex flex-col items-center gap-1.5 rounded-2xl border-2 border-[#133478] bg-[#FAF3DC] p-3 text-center shadow-[3px_3px_0px_rgba(19,52,120,0.14)] transition-transform hover:-translate-y-0.5"
+              >
+                <PencilLaptopDoodle className="h-9 w-9" />
+                <span className="text-xs font-bold text-[#133478] group-hover:text-[#4F9B27]">
+                  Code &amp; Practice
+                </span>
+              </Link>
+              <Link
+                to="/achievements"
+                className="group flex flex-col items-center gap-1.5 rounded-2xl border-2 border-[#133478] bg-[#FAF3DC] p-3 text-center shadow-[3px_3px_0px_rgba(19,52,120,0.14)] transition-transform hover:-translate-y-0.5"
+              >
+                <PencilTargetDoodle className="h-9 w-9" />
+                <span className="text-xs font-bold text-[#133478] group-hover:text-[#4F9B27]">
+                  Focus &amp; Goals
+                </span>
+              </Link>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* 1. Interactive 3D Workflow Pipeline */}
       <motion.div
         initial={lowBandwidthMode ? false : { opacity: 0, y: 8 }}
@@ -409,9 +490,9 @@ export function OverviewPage() {
             {LEARNING_STYLES.map((style) => {
               const Icon = style.icon;
               return (
-                <div key={style.title} className={`rounded-2xl p-4 ${style.tint} tactile-surface space-y-2.5`}>
+                <div key={style.title} className={`rounded-2xl p-4 ${style.tint} border-[2.5px] shadow-[3px_4px_0px_rgba(19,52,120,0.12)] space-y-2.5`}>
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white/80 text-[#1F2024] shadow-sm">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[#133478]/25 bg-white/90 text-[#1F2024] shadow-sm">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <h4 className="text-sm font-bold text-[#1F2024]">{style.title}</h4>
@@ -420,7 +501,7 @@ export function OverviewPage() {
                     {style.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-lg bg-white/75 px-2.5 py-1 text-[11px] font-semibold text-[#3A3D45]"
+                        className="glass-aqua-pill rounded-full px-2.5 py-1 text-[11px] font-bold"
                       >
                         {tool}
                       </span>
@@ -445,42 +526,47 @@ export function OverviewPage() {
               {
                 step: '1. Teach',
                 desc: 'Learner-memory tailored section delivery',
-                glow: 'bg-gradient-to-r from-sky-50 via-indigo-50 to-violet-50 ring-1 ring-sky-400/50 shadow-[0_0_14px_rgba(56,189,248,0.22)]',
-                badge: 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white',
+                glow: 'bg-gradient-to-r from-sky-50 via-indigo-50 to-violet-50 border-[#0E3B94]',
+                badge:
+                  'pencil-grain bg-sky-600 text-white border-2 border-[#082359] shadow-[2px_2px_0px_rgba(14,59,148,0.3)]',
               },
               {
                 step: '2. Assess',
                 desc: 'Conceptual, applied & practical check',
-                glow: 'bg-gradient-to-r from-violet-50 via-fuchsia-50 to-pink-50 ring-1 ring-fuchsia-400/50 shadow-[0_0_14px_rgba(217,70,239,0.22)]',
-                badge: 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white',
+                glow: 'bg-gradient-to-r from-violet-50 via-fuchsia-50 to-pink-50 border-[#6B21A8]',
+                badge:
+                  'pencil-grain bg-fuchsia-600 text-white border-2 border-[#581C87] shadow-[2px_2px_0px_rgba(107,33,168,0.3)]',
               },
               {
                 step: '3. Diagnose',
                 desc: 'Pinpoints weak concepts & repeated gaps',
-                glow: 'bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 ring-1 ring-rose-400/50 shadow-[0_0_14px_rgba(244,63,94,0.22)]',
-                badge: 'bg-gradient-to-r from-rose-500 to-amber-500 text-white',
+                glow: 'bg-gradient-to-r from-rose-50 via-orange-50 to-amber-50 border-[#9F1239]',
+                badge:
+                  'pencil-grain bg-rose-600 text-white border-2 border-[#881337] shadow-[2px_2px_0px_rgba(159,18,57,0.3)]',
               },
               {
                 step: '4. Re-Teach',
                 desc: 'New examples + AI Whiteboard diagram',
-                glow: 'bg-gradient-to-r from-amber-50 via-emerald-50 to-teal-50 ring-1 ring-amber-400/50 shadow-[0_0_14px_rgba(245,158,11,0.22)]',
-                badge: 'bg-gradient-to-r from-amber-500 to-emerald-500 text-white',
+                glow: 'bg-gradient-to-r from-amber-50 via-emerald-50 to-teal-50 border-[#92400E]',
+                badge:
+                  'pencil-grain bg-amber-600 text-white border-2 border-[#78350F] shadow-[2px_2px_0px_rgba(146,64,14,0.3)]',
               },
               {
                 step: '5. Master',
                 desc: 'Fresh re-test unlocks next syllabus stage',
-                glow: 'bg-gradient-to-r from-emerald-50 via-cyan-50 to-sky-50 ring-1 ring-emerald-400/50 shadow-[0_0_14px_rgba(16,185,129,0.24)]',
-                badge: 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-white',
+                glow: 'bg-gradient-to-r from-emerald-50 via-cyan-50 to-sky-50 border-[#065F46]',
+                badge:
+                  'pencil-grain bg-emerald-600 text-white border-2 border-[#064E3B] shadow-[2px_2px_0px_rgba(6,95,70,0.3)]',
               },
             ].map((item) => (
               <div
                 key={item.step}
                 className={`tactile-surface flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs ${item.glow}`}
               >
-                <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-sm ${item.badge}`}>
+                <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${item.badge}`}>
                   {item.step}
                 </span>
-                <span className="text-right font-medium text-[#3A3D45]">{item.desc}</span>
+                <span className="text-right font-medium text-[#344363]">{item.desc}</span>
               </div>
             ))}
           </CardContent>
@@ -534,7 +620,7 @@ export function OverviewPage() {
           {TREND_ALIGNMENTS.map((trend) => {
             const Icon = trend.icon;
             return (
-              <div key={trend.title} className="tactile-surface space-y-2 rounded-2xl p-4">
+              <div key={trend.title} className="tactile-surface !bg-[#FAF3DC] space-y-2 rounded-2xl p-4">
                 <div className="flex items-center gap-2">
                   <Icon className="h-4 w-4 text-blue-600" aria-hidden="true" />
                   <h4 className="text-sm font-bold text-[#1F2024]">{trend.title}</h4>
@@ -551,8 +637,8 @@ export function OverviewPage() {
       </Card>
 
       {/* Quick Navigation Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4 tactile-surface bg-gradient-to-r from-cyan-100/90 via-fuchsia-100/85 to-amber-100/90 ring-1 ring-fuchsia-400/50 shadow-[0_0_30px_rgba(217,70,239,0.26),0_0_18px_rgba(56,189,248,0.22)]">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#1F2024]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4 tactile-surface bg-gradient-to-r from-cyan-100/80 via-fuchsia-100/75 to-amber-100/80 border-2 border-[#0E3B94]">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#1D3F8B]">
           <UserCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
           <span>Ready to jump into your active workflow?</span>
         </div>
@@ -561,9 +647,9 @@ export function OverviewPage() {
             <Button
               size="sm"
               variant="outline"
-              className="ring-1 ring-sky-400/60 shadow-[0_0_14px_rgba(56,189,248,0.4),0_0_8px_rgba(168,85,247,0.3)]"
+              className="pencil-grain !bg-sky-600 !text-white !border-[#082359] !shadow-[2px_2px_0px_#082359]"
             >
-              <Sparkles className="mr-1.5 h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
+              <Sparkles className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
               AI Tutor
             </Button>
           </Link>
@@ -571,9 +657,9 @@ export function OverviewPage() {
             <Button
               size="sm"
               variant="outline"
-              className="ring-1 ring-fuchsia-400/60 shadow-[0_0_14px_rgba(217,70,239,0.4),0_0_8px_rgba(245,158,11,0.3)]"
+              className="pencil-grain !bg-fuchsia-600 !text-white !border-[#581C87] !shadow-[2px_2px_0px_#581C87]"
             >
-              <Video className="mr-1.5 h-3.5 w-3.5 text-fuchsia-600" aria-hidden="true" />
+              <Video className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
               Live Classes
             </Button>
           </Link>
@@ -581,9 +667,9 @@ export function OverviewPage() {
             <Button
               size="sm"
               variant="outline"
-              className="ring-1 ring-emerald-400/60 shadow-[0_0_14px_rgba(16,185,129,0.4),0_0_8px_rgba(56,189,248,0.3)]"
+              className="pencil-grain !bg-emerald-600 !text-white !border-[#064E3B] !shadow-[2px_2px_0px_#064E3B]"
             >
-              <Gamepad2 className="mr-1.5 h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <Gamepad2 className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
               Brain Games
             </Button>
           </Link>

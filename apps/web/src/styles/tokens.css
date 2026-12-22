@@ -1,57 +1,39 @@
 :root {
   color-scheme: light;
 
-  /* Bright White & Cool Studio-Grey 3D Neumorphic Theme (WCAG 2.2 AA contrast) */
-  --bg-canvas: #dde0e6;
-  --bg-window: #eaecf0;
+  /* IDEA SPROUT Colored-Pencil Sketchbook Theme (WCAG 2.2 AA contrast) */
+  --bg-canvas: #eef3f9;
+  --bg-window: #fafbfd;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f3f6;
-  --text-primary: #18212f;
-  --text-secondary: #3f4b5e;
-  --text-muted: #64748b;
-  --border-default: rgba(255, 255, 255, 0.85);
-  --border-strong: rgba(203, 213, 225, 0.85);
+  --bg-subtle: #f2f6fb;
+  --text-primary: #344363;
+  --text-secondary: #4e5f80;
+  --text-muted: #697a99;
+  --border-default: #c7d4e8;
+  --border-strong: #1d3f8b;
 
-  /* Brand & Semantic Tokens */
-  --brand-primary: #2563eb;
-  --brand-primary-hover: #1d4ed8;
-  --brand-obsidian: #1e2229;
-  --brand-ice: #e8f0fe;
-  --brand-ink: #18212f;
-  --focus-ring: #2563eb;
+  /* Brand & Colored-Pencil Ink Tokens */
+  --brand-primary: #4f9b27;
+  --brand-primary-hover: #3f821d;
+  --brand-navy: #1d3f8b;
+  --brand-navy-dark: #163270;
+  --brand-obsidian: #1d3f8b;
+  --brand-ice: #e8f1fc;
+  --brand-ink: #1d3f8b;
+  --focus-ring: #4f9b27;
 
-  /* Layered Dual 3D Neumorphic Shadows (Bright White Surfaces on Soft Grey Canvas) */
-  --shadow-window:
-    -10px -10px 26px rgba(255, 255, 255, 0.8), 16px 18px 36px rgba(136, 146, 162, 0.36),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.92);
-  --shadow-card:
-    -6px -6px 16px rgba(255, 255, 255, 0.95), 8px 10px 22px rgba(148, 160, 178, 0.28),
-    inset 1px 1px 0 rgba(255, 255, 255, 1);
-  --shadow-option-active:
-    -5px -5px 12px rgba(255, 255, 255, 0.95), 6px 8px 16px rgba(140, 152, 172, 0.34),
-    inset 1px 1px 0 rgba(255, 255, 255, 1);
-  --shadow-option-hover:
-    -3px -3px 8px rgba(255, 255, 255, 0.85), 4px 5px 12px rgba(148, 160, 178, 0.24),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-pressed:
-    inset 3px 3px 7px rgba(148, 160, 178, 0.36), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
-  --shadow-btn-blue:
-    -3px -3px 8px rgba(255, 255, 255, 0.7), 4px 6px 14px rgba(37, 99, 235, 0.34),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.28);
-  --shadow-btn-obsidian:
-    -3px -3px 8px rgba(255, 255, 255, 0.7), 4px 6px 14px rgba(24, 28, 36, 0.32),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.16);
-  --shadow-btn-white:
-    -4px -4px 10px rgba(255, 255, 255, 0.95), 4px 5px 12px rgba(148, 160, 178, 0.28),
-    inset 1px 1px 0 rgba(255, 255, 255, 1);
-  --shadow-well:
-    inset 2px 2px 6px rgba(148, 160, 178, 0.26), inset -2px -2px 6px rgba(255, 255, 255, 0.92);
-  --shadow-dock:
-    -6px -6px 16px rgba(255, 255, 255, 0.75), 10px 12px 26px rgba(64, 72, 86, 0.38),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.14);
-  --shadow-dock-icon-active:
-    -2px -2px 5px rgba(255, 255, 255, 0.25), 3px 4px 9px rgba(0, 0, 0, 0.48),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.95);
+  /* Sketchbook Paper & Offset Pencil Shadows */
+  --shadow-window: 6px 8px 0px rgba(19, 52, 120, 0.14), 0 14px 32px rgba(19, 52, 120, 0.08);
+  --shadow-card: 4px 5px 0px rgba(19, 52, 120, 0.12);
+  --shadow-option-active: 3px 4px 0px #133478;
+  --shadow-option-hover: 2px 3px 0px rgba(19, 52, 120, 0.22);
+  --shadow-pressed: inset 2px 2px 0px rgba(19, 52, 120, 0.16);
+  --shadow-btn-blue: 3px 3px 0px #0c2354;
+  --shadow-btn-obsidian: 3px 3px 0px #08183b;
+  --shadow-btn-white: 2px 3px 0px rgba(19, 52, 120, 0.18);
+  --shadow-well: inset 1px 2px 4px rgba(19, 52, 120, 0.08);
+  --shadow-dock: 4px 6px 0px rgba(12, 35, 84, 0.28);
+  --shadow-dock-icon-active: 2px 3px 0px #0c2354;
 }
 
 @media (prefers-reduced-motion: reduce) {

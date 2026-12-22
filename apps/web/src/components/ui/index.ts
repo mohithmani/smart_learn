@@ -6,6 +6,16 @@ export { Card, CardContent, CardDescription, CardHeader, CardTitle } from './Car
 export { ConfirmTextModal, type ConfirmTextModalProps } from './ConfirmTextModal.js';
 export { FormattedAiText } from './FormattedAiText.js';
 export { Input, type InputProps } from './Input.js';
+export {
+  PencilBrushUnderline,
+  PencilLaptopDoodle,
+  PencilLightbulbDoodle,
+  PencilNotebookDoodle,
+  PencilPaperPlaneDoodle,
+  PencilRocketDoodle,
+  PencilSproutDoodle,
+  PencilTargetDoodle,
+} from './PencilDoodles.js';
 export { Select, type SelectOption, type SelectProps } from './Select.js';
 export { SkipLink } from './SkipLink.js';
 export { WhiteboardEmbed, type WhiteboardEmbedProps } from './WhiteboardEmbed.js';

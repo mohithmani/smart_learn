@@ -8,6 +8,10 @@
   html,
   body {
     background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(rgba(19, 52, 120, 0.08) 1px, transparent 1px),
+      linear-gradient(180deg, #f4f7fc 0%, #eaf0f8 100%);
+    background-size: 20px 20px, 100% 100%;
     color: var(--text-primary);
     font-family:
       'Plus Jakarta Sans',
@@ -21,6 +25,36 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Headings use solid bold display style with bright navy ink; paragraphs & points stay normal sans-serif */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: #0e3b94;
+    letter-spacing: 0.01em;
+  }
+
+  p,
+  li,
+  input,
+  textarea,
+  select,
+  td,
+  th {
+    font-family:
+      'Plus Jakarta Sans',
+      'Inter',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    color: var(--text-primary);
+  }
+
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
@@ -28,161 +62,308 @@
 }
 
 @layer utilities {
+  .font-sketch {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-brush {
+    font-family: 'Kalam', 'Fredoka', cursive, sans-serif;
+  }
+
+  /* Bright solid colored-pencil text fill with subtle paper-grain hatching (matches Image 2) */
+  .pencil-fill-blue {
+    color: #0e3b94;
+    background-image:
+      repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.18) 0px,
+        rgba(255, 255, 255, 0.18) 1.5px,
+        transparent 1.5px,
+        transparent 5px
+      ),
+      linear-gradient(180deg, #1549ad 0%, #0b2f78 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(1px 1px 0px rgba(14, 59, 148, 0.18));
+  }
+
+  .pencil-fill-green {
+    color: #59ac24;
+    background-image:
+      repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.2) 0px,
+        rgba(255, 255, 255, 0.2) 1.5px,
+        transparent 1.5px,
+        transparent 5px
+      ),
+      linear-gradient(180deg, #67be2d 0%, #48931a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(1px 1px 0px rgba(72, 147, 26, 0.18));
+  }
+
+  /* Sketchbook Paper Window */
   .neu-window {
-    background: linear-gradient(145deg, #eef0f4 0%, #e4e7ec 100%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    background-color: var(--bg-window);
+    background-image: radial-gradient(rgba(19, 52, 120, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+    border: 2px solid #133478;
     box-shadow: var(--shadow-window);
   }
 
+  /* Colored-Pencil Sketch Card */
   .tactile-surface,
   .neumo-surface {
-    background: linear-gradient(145deg, #ffffff 0%, #f7f8fb 100%);
-    border: 1px solid rgba(226, 232, 240, 0.9);
+    background: #ffffff;
+    border: 2px solid #133478;
     box-shadow: var(--shadow-card);
   }
 
+  /* Subtle Colored-Pencil Hatch Pattern */
+  .sketch-hatch-navy {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(19, 52, 120, 0.04),
+      rgba(19, 52, 120, 0.04) 3px,
+      transparent 3px,
+      transparent 8px
+    );
+  }
+
+  .sketch-hatch-green {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(79, 155, 39, 0.06),
+      rgba(79, 155, 39, 0.06) 3px,
+      transparent 3px,
+      transparent 8px
+    );
+  }
+
+  /* Hand-painted Brush Stroke Banners (bright navy & green matching IDEA SPROUT poster) */
+  .sketch-brush-navy {
+    background: linear-gradient(92deg, #0b2f78 0%, #1549ad 50%, #0b2f78 100%);
+    color: #ffffff;
+    border-radius: 14px 22px 16px 20px / 18px 12px 20px 14px;
+    box-shadow: 3px 3px 0px rgba(89, 172, 36, 0.55);
+  }
+
+  .sketch-brush-green {
+    background: linear-gradient(92deg, #48931a 0%, #67be2d 50%, #48931a 100%);
+    color: #ffffff;
+    border-radius: 14px 22px 16px 20px / 18px 12px 20px 14px;
+    box-shadow: 3px 3px 0px rgba(14, 59, 148, 0.4);
+  }
+
+  /* Deep Navy Sketchbook Quick Dock */
   .neu-dock {
-    background: linear-gradient(180deg, #252932 0%, #17191f 100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, #133478 0%, #0c2354 100%);
+    border: 2px solid #091a40;
     box-shadow: var(--shadow-dock);
   }
 
   .neu-dock-btn {
-    color: #94a3b8;
+    color: #cbd8f0;
     transition:
-      transform 160ms ease,
-      box-shadow 160ms ease,
-      background 160ms ease,
-      color 160ms ease;
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      background 150ms ease,
+      color 150ms ease;
   }
 
   .neu-dock-btn:hover {
     color: #ffffff;
-    background: linear-gradient(145deg, #323743, #20242c);
-    box-shadow:
-      -2px -2px 5px rgba(255, 255, 255, 0.08),
-      3px 3px 7px rgba(0, 0, 0, 0.45);
+    background: rgba(255, 255, 255, 0.14);
     transform: translateY(-1px);
   }
 
   .neu-dock-btn:active {
-    box-shadow:
-      inset 3px 3px 6px rgba(0, 0, 0, 0.65),
-      inset -2px -2px 5px rgba(255, 255, 255, 0.08);
     transform: translateY(0);
   }
 
   .neu-dock-btn-active {
-    background: linear-gradient(145deg, #ffffff 0%, #e8edf5 100%);
-    color: #1d4ed8;
+    background: #ffffff;
+    color: #4f9b27;
+    border: 2px solid #4f9b27;
     box-shadow: var(--shadow-dock-icon-active);
   }
 
-  /* Interactive 3D Neumorphic Option Boxes (Bright White Raised + Inset Press) */
+  /* Sketchbook Sidebar Navigation Options */
   .neu-option {
-    color: #3f4b5e;
-    border: 1px solid transparent;
+    color: #3b4d70;
+    border: 1.5px solid transparent;
     transition:
-      transform 160ms ease,
-      box-shadow 160ms ease,
-      background 160ms ease,
-      color 160ms ease;
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      background 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
   }
 
   .neu-option:hover {
-    background: linear-gradient(145deg, #ffffff 0%, #f1f4f9 100%);
-    color: #18212f;
-    border-color: rgba(255, 255, 255, 0.9);
+    background: #ffffff;
+    color: #1d3f8b;
+    border-color: #1d3f8b;
     box-shadow: var(--shadow-option-hover);
-    transform: translateY(-1px);
+    transform: translate(-1px, -1px);
   }
 
   .neu-option:active {
-    background: linear-gradient(145deg, #e5e8ee 0%, #f2f4f8 100%);
+    background: #edf3fb;
     box-shadow: var(--shadow-pressed);
-    transform: translateY(0);
+    transform: translate(0, 0);
   }
 
   .neu-option-active {
-    background: linear-gradient(145deg, #ffffff 0%, #f0f4fb 100%);
-    color: #1d4ed8;
-    border: 1px solid rgba(255, 255, 255, 0.98);
+    background: #f1f9ec;
+    color: #1d3f8b;
+    border: 2px solid #1d3f8b;
     box-shadow: var(--shadow-option-active);
   }
 
   .neu-option-active:hover {
-    background: linear-gradient(145deg, #ffffff 0%, #f5f8fd 100%);
-    box-shadow:
-      -6px -6px 14px rgba(255, 255, 255, 1),
-      7px 9px 20px rgba(140, 152, 172, 0.38),
-      inset 1px 1px 0 rgba(255, 255, 255, 1);
-    transform: translateY(-1px);
+    background: #e9f6e1;
+    box-shadow: 4px 5px 0px #133478;
+    transform: translate(-1px, -1px);
   }
 
   .neu-option-active:active {
     box-shadow: var(--shadow-pressed);
-    transform: translateY(0);
+    transform: translate(0, 0);
   }
 
-  /* 3D Colored & White-Pearl Button Helpers */
+  /* Colored-Pencil Button Helpers */
   .tactile-pill-mint,
   .neumo-obsidian {
-    background: linear-gradient(145deg, #3b82f6 0%, #2563eb 100%);
+    background: linear-gradient(180deg, #67be2d 0%, #4e9c1e 100%);
     color: #ffffff;
-    border: 1px solid #1d4ed8;
+    border: 2.5px solid #0e3b94;
     box-shadow: var(--shadow-btn-blue);
   }
 
   .tactile-pill-espresso {
-    background: linear-gradient(145deg, #2b303a 0%, #191c22 100%);
+    background: linear-gradient(180deg, #1549ad 0%, #0b2f78 100%);
     color: #ffffff;
-    border: 1px solid #14171c;
+    border: 2.5px solid #082359;
     box-shadow: var(--shadow-btn-obsidian);
+  }
+
+  /* Colored-pencil paper-grain hatch overlay for multi-color pills & buttons */
+  .pencil-grain {
+    background-image: repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1.5px,
+      transparent 1.5px,
+      transparent 5px
+    );
+  }
+
+  /* Glossy Aqua/Turquoise Glass Pill (matches uploaded glass badge reference) */
+  .glass-aqua-pill {
+    background: linear-gradient(
+      180deg,
+      rgba(240, 255, 253, 0.96) 0%,
+      rgba(170, 255, 246, 0.85) 47%,
+      rgba(24, 240, 222, 0.92) 51%,
+      rgba(0, 206, 194, 0.98) 100%
+    );
+    color: #053847;
+    border: 2px solid #0a7a88;
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -2px 4px rgba(0, 118, 122, 0.32),
+      0 2px 5px rgba(8, 126, 139, 0.24);
+  }
+
+  /* Bright Colored-Pencil Pill Badges (solid rich color + paper grain + dark pencil border) */
+  .pencil-pill-blue {
+    background-color: #0e3b94;
+    background-image:
+      repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.14) 0px,
+        rgba(255, 255, 255, 0.14) 1.5px,
+        transparent 1.5px,
+        transparent 5px
+      ),
+      linear-gradient(180deg, #1549ad 0%, #0b2f78 100%);
+    color: #ffffff;
+    border: 2.5px solid #082359;
+    box-shadow: 2px 2px 0px rgba(14, 59, 148, 0.28);
+  }
+
+  .pencil-pill-green {
+    background-color: #59ac24;
+    background-image:
+      repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.16) 0px,
+        rgba(255, 255, 255, 0.16) 1.5px,
+        transparent 1.5px,
+        transparent 5px
+      ),
+      linear-gradient(180deg, #67be2d 0%, #48931a 100%);
+    color: #ffffff;
+    border: 2.5px solid #0e3b94;
+    box-shadow: 2px 2px 0px rgba(14, 59, 148, 0.24);
   }
 
   .tactile-pill-neutral,
   .neumo-pill {
-    background: linear-gradient(145deg, #ffffff 0%, #eef1f6 100%);
-    color: var(--text-primary);
-    border: 1px solid rgba(226, 232, 240, 0.95);
-    box-shadow: var(--shadow-btn-white);
+    background-color: #4a4f5a;
+    background-image:
+      repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.1) 0px,
+        rgba(255, 255, 255, 0.1) 1.5px,
+        transparent 1.5px,
+        transparent 5px
+      ),
+      linear-gradient(180deg, #565c68 0%, #434852 100%);
+    color: #fff57a;
+    border: 2.5px solid #2d3139;
+    box-shadow: 2px 3px 0px rgba(45, 49, 57, 0.45);
   }
 
   .tactile-input,
   .neumo-well {
-    background: linear-gradient(145deg, #f3f5f8 0%, #ffffff 100%);
-    border: 1px solid #d7dde6;
+    background: #ffffff;
+    border: 1.5px solid #8ea3c7;
     box-shadow: var(--shadow-well);
   }
 
-  /* 5-Color Soft 3D Pastel Accents (Mint, Peach, Sky, Lavender, Amber) */
+  /* Colored-Pencil Pastel Icon Tints */
   .neu-tint-mint {
-    background: linear-gradient(145deg, #dcf3e7 0%, #cbead9 100%);
-    color: #135e3d;
-    border: 1px solid #b3dec7;
+    background: #e6f5de;
+    color: #357515;
+    border: 2.5px solid #4f9b27;
   }
 
   .neu-tint-peach {
-    background: linear-gradient(145deg, #fee6cd 0%, #fad6b2 100%);
-    color: #9a4312;
-    border: 1px solid #f3c496;
+    background: #fff0e2;
+    color: #a84812;
+    border: 2.5px solid #e08245;
   }
 
   .neu-tint-sky {
-    background: linear-gradient(145deg, #d6eefe 0%, #c0e3fc 100%);
-    color: #0c548a;
-    border: 1px solid #a5d5fa;
+    background: #e4effc;
+    color: #133478;
+    border: 2.5px solid #3c69ba;
   }
 
   .neu-tint-lavender {
-    background: linear-gradient(145deg, #efe6ff 0%, #dfcefe 100%);
-    color: #5b21b6;
-    border: 1px solid #ccb4fc;
+    background: #efeaff;
+    color: #4c2299;
+    border: 2.5px solid #7f5bd1;
   }
 
   .neu-tint-amber {
-    background: linear-gradient(145deg, #fef0b8 0%, #fce38a 100%);
+    background: #fef5d4;
     color: #854d0e;
-    border: 1px solid #f5d366;
+    border: 2.5px solid #d49b27;
   }
 }
